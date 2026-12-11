@@ -1,0 +1,47 @@
+{
+  "catalog_version": "2026-11-26",
+  "packages": {
+    "Newtonsoft.Json": {
+      "recommended": "13.0.3",
+      "supported_targets": ["net8.0", "net9.0", "net10.0", "net11.0"],
+      "replacement": null
+    },
+    "System.Configuration.ConfigurationManager": {
+      "recommended": "10.0.0",
+      "supported_targets": ["net8.0", "net9.0", "net10.0", "net11.0"],
+      "replacement": null
+    },
+    "Microsoft.Data.SqlClient": {
+      "recommended": "10.0.0",
+      "supported_targets": ["net8.0", "net9.0", "net10.0", "net11.0"],
+      "replacement": null
+    },
+    "System.Data.SqlClient": {
+      "recommended": "4.8.6",
+      "supported_targets": ["net8.0", "net9.0", "net10.0", "net11.0"],
+      "replacement": "Microsoft.Data.SqlClient"
+    },
+    "Microsoft.EntityFrameworkCore": {
+      "recommended": "10.0.0",
+      "supported_targets": ["net8.0", "net9.0", "net10.0", "net11.0"],
+      "replacement": null
+    },
+    "EntityFramework": {
+      "recommended": "6.4.4",
+      "supported_targets": [],
+      "replacement": "Microsoft.EntityFrameworkCore",
+      "note": "EF6-to-EF-Core requires a reviewed model/provider migration."
+    },
+    "Microsoft.AspNetCore.Mvc": {
+      "recommended": "10.0.0",
+      "supported_targets": ["net10.0", "net11.0"],
+      "replacement": null
+    },
+    "System.Web": {
+      "recommended": null,
+      "supported_targets": [],
+      "replacement": "Microsoft.AspNetCore",
+      "note": "ASP.NET Framework and ASP.NET Core have different hosting and request pipelines."
+    }
+  }
+}

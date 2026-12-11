@@ -1,0 +1,69 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: migrator
+      POSTGRES_PASSWORD: migrator
+      POSTGRES_DB: migrator
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U migrator -d migrator"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://migrator:migrator@db:5432/migrator
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    command: ["dotnet-migrator", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://migrator:migrator@db:5432/migrator
+      EXECUTION_MODE: production
+      API_KEYS: '{"local":"local"}'
+      DEFAULT_TENANT: local
+      ARTIFACT_ROOT: /app/var/artifacts
+      WORKSPACE_ROOT: /app/var/workspaces
+      ALLOWED_LOCAL_SOURCE_ROOTS: /app/examples,/workspaces
+      CORS_ORIGINS: http://localhost:3000
+      COMMAND_TIMEOUT_SECONDS: 900
+    ports:
+      - "8000:8000"
+    volumes:
+      - dotnet-var:/app/var
+      - ./examples:/app/examples:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    build: .
+    command: ["dotnet-migrator", "worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://migrator:migrator@db:5432/migrator
+      EXECUTION_MODE: production
+      ARTIFACT_ROOT: /app/var/artifacts
+      WORKSPACE_ROOT: /app/var/workspaces
+      ALLOWED_LOCAL_SOURCE_ROOTS: /app/examples,/workspaces
+      COMMAND_TIMEOUT_SECONDS: 900
+      WORKER_POLL_SECONDS: 2
+      SQLSERVER_DRIVER: ODBC Driver 18 for SQL Server
+      SQL_CONNECTION: ${SQL_CONNECTION:-}
+    volumes:
+      - dotnet-var:/app/var
+      - ./examples:/app/examples:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+  dotnet-var:

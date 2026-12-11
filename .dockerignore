@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+var/
+*.trx
+*.db
+*.sqlite
+*.sqlite3
+.git/
+bin/
+obj/
+packages/

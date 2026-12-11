@@ -1,0 +1,55 @@
+{
+  "ruleset_version": "2026-11-26",
+  "rules": [
+    {
+      "id": "CFG001",
+      "description": "Replace ConfigurationManager with the modern configuration package.",
+      "applies_to": ["class_library", "console"],
+      "file_glob": "*.cs",
+      "pattern": "System\\.Configuration\\.ConfigurationManager",
+      "replacement": "System.Configuration.ConfigurationManager",
+      "required_packages": ["System.Configuration.ConfigurationManager"],
+      "blocking": false
+    },
+    {
+      "id": "SQL001",
+      "description": "Move System.Data.SqlClient usage to Microsoft.Data.SqlClient.",
+      "applies_to": ["class_library", "console"],
+      "file_glob": "*.cs",
+      "pattern": "using System\\.Data\\.SqlClient;",
+      "replacement": "using Microsoft.Data.SqlClient;",
+      "required_packages": ["Microsoft.Data.SqlClient"],
+      "blocking": false
+    },
+    {
+      "id": "WEB001",
+      "description": "System.Web dependencies require an ASP.NET Core migration plan.",
+      "applies_to": ["class_library", "console"],
+      "file_glob": "*.cs",
+      "pattern": "System\\.Web",
+      "replacement": null,
+      "required_packages": [],
+      "blocking": true
+    },
+    {
+      "id": "WCF001",
+      "description": "WCF requires feature-parity review before selecting CoreWCF, gRPC, or REST.",
+      "applies_to": ["class_library", "console"],
+      "file_glob": "*.cs",
+      "pattern": "System\\.ServiceModel",
+      "replacement": null,
+      "required_packages": [],
+      "blocking": true
+    },
+    {
+      "id": "SEC001",
+      "description": "BinaryFormatter is unsupported and requires a serialization redesign.",
+      "applies_to": ["class_library", "console"],
+      "file_glob": "*.cs",
+      "pattern": "BinaryFormatter",
+      "replacement": null,
+      "required_packages": [],
+      "blocking": true
+    }
+  ]
+}

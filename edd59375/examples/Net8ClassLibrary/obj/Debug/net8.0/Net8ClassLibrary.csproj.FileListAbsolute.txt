@@ -1,0 +1,11 @@
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\bin\Debug\net8.0\Net8ClassLibrary.deps.json
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\bin\Debug\net8.0\Net8ClassLibrary.dll
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\bin\Debug\net8.0\Net8ClassLibrary.pdb
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.AssemblyInfoInputs.cache
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.AssemblyInfo.cs
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.csproj.CoreCompileInputs.cache
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.dll
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\refint\Net8ClassLibrary.dll
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\Net8ClassLibrary.pdb
+C:\Users\WASIM\Documents\Qoder\2026-11-25\edd59375\examples\Net8ClassLibrary\obj\Debug\net8.0\ref\Net8ClassLibrary.dll
